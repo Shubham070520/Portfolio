@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubham Rane — AI Backend Engineer</title>
+<meta name="description" content="Shubham Rane is an AI backend engineer building secure, scalable systems with FastAPI, Spring Boot, PostgreSQL, Kafka and RAG pipelines on Azure and AWS.">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Shubham Rane — AI Backend Engineer">
+<meta property="og:description" content="Secure, scalable backend systems and production RAG pipelines.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d10'/%3E%3Ctext x='32' y='43' font-size='30' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23e63946'%3ESR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d10;
+  --bg-2:#10141a;
+  --card:#12171e;
+  --line:#222a35;
+  --text:#e8ecf1;
+  --muted:#8b97a7;
+  --accent:#e63946;
+  --accent-2:#ff7a85;
+  --radius:16px;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --gutter:clamp(16px,5vw,48px);
+  --max:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;font-size:1.0625rem;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60rem 30rem at 85% -10%,rgba(230,57,70,.09),transparent 60%),radial-gradient(50rem 30rem at -10% 20%,rgba(255,122,133,.07),transparent 60%)}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:var(--gutter);top:-60px;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;z-index:100;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(11,13,16,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-family:var(--mono);font-weight:500;text-decoration:none;font-size:.95rem;display:flex;align-items:center;gap:10px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+nav.primary ul{display:flex;gap:28px;align-items:center}
+nav.primary a{text-decoration:none;color:var(--muted);font-size:.95rem;transition:color .2s}
+nav.primary a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font:600 .95rem var(--sans);text-decoration:none;border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{border-color:var(--muted);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{background:#f0525e;border-color:#f0525e}
+.btn.sm{padding:9px 18px;font-size:.88rem}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:10px;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:currentColor;position:relative;transition:transform .25s,background .25s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero */
+.hero{padding:clamp(88px,15vw,200px) 0 0}
+.eyebrow{font-family:var(--mono);font-size:.82rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+.hero h1{font-size:clamp(3.25rem,13vw,10rem);line-height:.92;letter-spacing:-.045em;font-weight:700;margin:clamp(28px,4vw,48px) 0 clamp(24px,3vw,36px)}
+.hero h1 em{font-style:normal;display:block;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:46ch;color:var(--muted);font-size:clamp(1.05rem,1.6vw,1.25rem)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(32px,4vw,48px)}
+.status{display:flex;align-items:center;gap:10px;margin-top:26px;font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,57,70,.55)}70%{box-shadow:0 0 0 9px rgba(230,57,70,0)}100%{box-shadow:0 0 0 0 rgba(230,57,70,0)}}
+
+/* Ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--bg-2);padding:16px 0;margin-top:clamp(64px,10vw,140px)}
+.track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+.track ul{display:flex;gap:44px;padding-right:44px}
+.track li{font-family:var(--mono);font-size:.9rem;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:44px}
+.track li::after{content:"/";color:var(--line)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:clamp(64px,9vw,112px) 0}
+.sec-head{margin-bottom:clamp(32px,5vw,56px);max-width:760px}
+.sec-head h2{font-size:clamp(2rem,4.8vw,3.4rem);line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:14px 0 14px}
+.sec-head p{color:var(--muted)}
+.rule{width:56px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));margin-top:22px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.about-copy p+p{margin-top:18px}
+.about-copy p{color:#c4ccd7}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.facts dl{margin:0;display:grid;gap:18px}
+.facts dt{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.facts dd{margin:4px 0 0;color:var(--text)}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+.node{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.node h3{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:500;margin-bottom:14px}
+.node.core{border-color:rgba(230,57,70,.45);box-shadow:0 0 0 1px rgba(230,57,70,.08),0 20px 60px -30px rgba(230,57,70,.35)}
+.node li{color:#c4ccd7;font-size:.97rem;padding:5px 0;display:flex;gap:10px}
+.node li::before{content:"›";color:var(--accent-2)}
+.arrow{display:flex;align-items:center;color:var(--muted);font-family:var(--mono);font-size:1.4rem}
+
+/* Projects */
+.stack{display:grid;gap:28px}
+.project{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,48px);transition:border-color .25s}
+.project:hover{border-color:#34404f}
+@media (min-width:900px){
+  .project{position:sticky;top:calc(92px + var(--i) * 18px);box-shadow:0 -24px 40px -24px rgba(0,0,0,.6)}
+}
+.idx{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.idx b{color:var(--accent);font-weight:500}
+.project h3{font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.12;letter-spacing:-.02em;margin:10px 0 14px}
+.project .lead{color:#c4ccd7;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.76rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--bg-2)}
+.chip.hl{color:var(--accent);border-color:rgba(230,57,70,.35);background:rgba(230,57,70,.06)}
+.proj-side h4{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:500;margin:0 0 12px}
+.proj-side li{color:#b6c0cd;font-size:.95rem;padding:7px 0 7px 20px;position:relative;border-top:1px solid var(--line)}
+.proj-side li:first-child{border-top:0}
+.proj-side li::before{content:"";position:absolute;left:0;top:1.05em;width:8px;height:1px;background:var(--accent)}
+.proj-link{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:var(--accent);font-weight:600;text-decoration:none}
+.proj-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Skills */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.tile:hover{border-color:rgba(230,57,70,.5);transform:translateY(-3px);box-shadow:0 18px 50px -28px rgba(230,57,70,.45)}
+.tile h3{font-size:1.15rem;margin-bottom:4px}
+.tile p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+
+/* Education */
+.edu{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,32px)}
+.edu h3{font-size:1.3rem}
+.edu p{color:var(--muted)}
+.edu .yr{font-family:var(--mono);color:var(--accent)}
+
+/* Contact */
+.contact{text-align:center;padding-bottom:clamp(56px,8vw,96px)}
+.contact-card{background:linear-gradient(160deg,var(--card),var(--bg-2));border:1px solid var(--line);border-radius:28px;padding:clamp(36px,7vw,88px) var(--gutter)}
+.contact h2{font-size:clamp(2.1rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.035em;margin:14px auto 18px;max-width:14ch}
+.contact p{color:var(--muted);max-width:52ch;margin:0 auto}
+.contact .mail{display:inline-block;margin-top:28px;font-size:clamp(1.05rem,3.2vw,1.7rem);font-weight:600;color:var(--accent);text-decoration:none;word-break:break-all}
+.contact .mail:hover{text-decoration:underline;text-underline-offset:6px}
+.contact .cta{justify-content:center}
+.toast{font-family:var(--mono);font-size:.8rem;color:var(--accent);height:1.2em;margin-top:14px}
+
+footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+.foot ul{display:flex;gap:22px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--text)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.project.reveal{transition:opacity .7s ease,transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.project.reveal.in:hover{transform:translateY(-6px);border-color:rgba(230,57,70,.5);box-shadow:0 22px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(230,57,70,.15)}
+.no-js .reveal{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:900px){
+  .about-grid,.project{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .arrow{justify-content:center;transform:rotate(90deg);padding:2px 0}
+}
+@media (max-width:767px){
+  .menu-btn{display:inline-flex}
+  nav.primary{position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none;padding:12px var(--gutter) 22px}
+  nav.primary.open{display:block}
+  nav.primary ul{flex-direction:column;align-items:stretch;gap:0}
+  nav.primary li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+  nav.primary li:last-child a{border:0;margin-top:14px;text-align:center}
+  .btn.primary,.btn{justify-content:center}
+}
+@media (max-width:480px){
+  .cta .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .track,.status i{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Shubham Rane, home"><i aria-hidden="true"></i>shubham.rane</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><span></span></button>
+    <nav class="primary" id="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#architecture">Approach</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a class="btn primary sm" href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" style="padding-bottom:0">
+    <div class="wrap">
+      <span class="eyebrow">AI Backend Engineer</span>
+      <h1>Shubham <em>Rane</em></h1>
+      <p class="lede">I build secure, scalable backends and AI that stays grounded.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See the work</a>
+        <a class="btn" href="#contact">Hire me</a>
+      </div>
+      <p class="status"><i aria-hidden="true"></i>Open to AI backend engineering roles</p>
+    </div>
+    <div class="ticker" aria-hidden="true">
+      <div class="track">
+        <ul><li>Python</li><li>Java</li><li>FastAPI</li><li>Spring Boot</li><li>PostgreSQL</li><li>Kafka</li><li>Docker</li><li>Kubernetes</li><li>Hibernate</li><li>Azure Data Lake</li><li>Django</li><li>Celery</li><li>Redis</li></ul>
+        <ul><li>Python</li><li>Java</li><li>FastAPI</li><li>Spring Boot</li><li>PostgreSQL</li><li>Kafka</li><li>Docker</li><li>Kubernetes</li><li>Hibernate</li><li>Azure Data Lake</li><li>Django</li><li>Celery</li><li>Redis</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">About</span>
+        <h2>Backend first. AI where it earns its place.</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>I am a backend engineer with hands-on experience designing and developing secure, scalable, high-performance systems using FastAPI, Spring Boot and PostgreSQL, with strong exposure to Azure and AWS cloud environments.</p>
+          <p>My work covers end-to-end backend development: system architecture, REST API design, authentication and authorization frameworks, document processing workflows, data validation, cloud storage integration, and performance tuning for production-grade applications.</p>
+          <p>I also have practical experience implementing asynchronous, event-driven architectures with Apache Kafka, which decouples services, raises throughput and improves reliability.</p>
+          <p>I am committed to building robust, maintainable and scalable backend solutions that deliver measurable impact and support long-term business goals.</p>
+        </div>
+        <aside class="facts reveal" aria-label="Quick facts">
+          <dl>
+            <div><dt>Role</dt><dd>AI Backend Engineer</dd></div>
+            <div><dt>Focus</dt><dd>APIs, event-driven systems, RAG pipelines</dd></div>
+            <div><dt>Cloud</dt><dd>Azure, AWS</dd></div>
+            <div><dt>Core stack</dt><dd>Python, Java, FastAPI, Spring Boot, PostgreSQL, Kafka</dd></div>
+            <div><dt>Open to</dt><dd>Full-time AI / backend roles</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture" style="background:var(--bg-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Approach</span>
+        <h2>How a request travels through my systems.</h2>
+        <p>Secure at the edge, decoupled in the middle, observable and fast at the data layer.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="flow reveal">
+        <div class="node">
+          <h3>Edge</h3>
+          <ul>
+            <li>REST API design</li>
+            <li>Authentication &amp; authorization</li>
+            <li>Data validation</li>
+          </ul>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node core">
+          <h3>Services</h3>
+          <ul>
+            <li>FastAPI &amp; Spring Boot</li>
+            <li>Kafka event streams</li>
+            <li>Celery / Redis workers</li>
+            <li>RAG &amp; LLM orchestration</li>
+          </ul>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node">
+          <h3>Data &amp; Cloud</h3>
+          <ul>
+            <li>PostgreSQL &amp; Hibernate</li>
+            <li>Azure Data Lake storage</li>
+            <li>Docker &amp; Kubernetes</li>
+            <li>Azure &amp; AWS</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Selected work</span>
+        <h2>Four projects, from RAG to workflow automation.</h2>
+        <p>Each one ships with guardrails: PII handling, citation checks, hallucination filtering or strict validation.</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="stack">
+        <article class="project reveal" style="--i:0">
+          <div>
+            <span class="idx"><b>Open source</b> · 01 / 04</span>
+            <h3>Mutual Fund FAQ AI Assistant</h3>
+            <p class="lead">A RAG-based FAQ assistant for HDFC Mutual Fund scheme data, with citation-enforced answers and a dual-layer guardrail system.</p>
+            <div class="chips">
+              <span class="chip hl">PII redaction</span><span class="chip hl">cited answers</span>
+              <span class="chip">FastAPI</span><span class="chip">ChromaDB</span><span class="chip">LangChain</span><span class="chip">BGE embeddings</span><span class="chip">Groq Llama 3.3 70B</span><span class="chip">Streamlit</span><span class="chip">GitHub Actions</span>
+            </div>
+            <a class="proj-link" href="https://github.com/Shubham070520/Mutual-Fund-FAQ-AI-Assistant" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="proj-side">
+            <h4>What I built</h4>
+            <ul>
+              <li>Scraping pipeline (BeautifulSoup, PyMuPDF) for Groww and AMC sources</li>
+              <li>Chunking with LangChain's text splitter and metadata tagging</li>
+              <li>BGE embeddings indexed in ChromaDB for semantic search</li>
+              <li>Cosine-similarity retriever with cross-encoder reranking</li>
+              <li>PII redaction and advisory-query refusal guardrails</li>
+              <li>Citation-enforcing prompt for Groq's Llama 3.3 70B</li>
+              <li>FastAPI endpoints, Streamlit chat UI, daily reindexing via GitHub Actions</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project reveal" style="--i:1">
+          <div>
+            <span class="idx"><b>Open source</b> · 02 / 04</span>
+            <h3>AI-Powered Restaurant Recommendation System</h3>
+            <p class="lead">A layered Python app (data, domain, LLM, UI) that returns ranked, explained restaurant picks and rejects hallucinated model output.</p>
+            <div class="chips">
+              <span class="chip hl">hallucination guard</span>
+              <span class="chip">Python</span><span class="chip">Pydantic</span><span class="chip">Groq Llama 3.3 70B</span><span class="chip">Hugging Face datasets</span><span class="chip">Streamlit</span>
+            </div>
+            <a class="proj-link" href="https://github.com/Shubham070520/AI-Powered-Restaurant-Recommendation-System-Zomato-Use-Case-" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="proj-side">
+            <h4>What I built</h4>
+            <ul>
+              <li>Pipeline to clean, validate and tier a Hugging Face restaurant dataset with Pydantic models</li>
+              <li>Groq Llama 3.3 70B via an OpenAI-compatible API for ranked, explained results</li>
+              <li>Validation layer that rejects hallucinated outputs and merges results with verified data</li>
+              <li>Multi-stage filter (location, budget, cuisine, rating) before any LLM call</li>
+              <li>Streamlit UI for preferences and ranked recommendation cards</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project reveal" style="--i:2">
+          <div>
+            <span class="idx"><b>Open source</b> · 03 / 04</span>
+            <h3>Document Q&amp;A System with Multi-Role Access</h3>
+            <p class="lead">An API-only RAG system with async ingestion, tenant-isolated documents and built-in answer-quality auditing.</p>
+            <div class="chips">
+              <span class="chip hl">row-level security</span><span class="chip hl">async ingestion</span>
+              <span class="chip">FastAPI</span><span class="chip">Celery</span><span class="chip">Redis</span><span class="chip">PostgreSQL</span><span class="chip">pgvector</span><span class="chip">Supabase</span><span class="chip">Cohere</span><span class="chip">Groq</span>
+            </div>
+            <a class="proj-link" href="https://github.com/Shubham070520/Document-Q-A-System-with-Multi-Role-Access" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="proj-side">
+            <h4>What I built</h4>
+            <ul>
+              <li>Multi-tenant isolation and P2P sharing with PostgreSQL RLS on Supabase, using SECURITY DEFINER helpers to avoid policy recursion</li>
+              <li>HNSW-indexed pgvector cosine search for sub-second semantic retrieval</li>
+              <li>LLM-based context-faithfulness scoring that flags low-confidence answers</li>
+              <li>Token and cost auditing, plus Redis daily rate limiting with automatic DB fallback</li>
+              <li>Pipeline: upload → queue → extract → chunk → embed → index, decoupled from request/response</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project reveal" style="--i:3">
+          <div>
+            <span class="idx"><b>Open source</b> · 04 / 04</span>
+            <h3>Weekly Product Review Pulse</h3>
+            <p class="lead">A stateful, fault-tolerant LangGraph workflow that turns app-store reviews into themed reports delivered through Google Docs and Gmail.</p>
+            <div class="chips">
+              <span class="chip hl">human-permissioned</span><span class="chip hl">zero-duplicate runs</span>
+              <span class="chip">LangGraph</span><span class="chip">FastAPI</span><span class="chip">MCP server</span><span class="chip">SentenceTransformers</span><span class="chip">DBSCAN / K-Means</span><span class="chip">SQLite</span><span class="chip">Jinja2</span>
+            </div>
+            <a class="proj-link" href="https://github.com/Shubham070520/-Weekly-Product-Review-Pulse" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="proj-side">
+            <h4>What I built</h4>
+            <ul>
+              <li>Semantic theme grouping with local SentenceTransformer embeddings and DBSCAN / K-Means</li>
+              <li>Quote verification against source text using Levenshtein similarity search</li>
+              <li>FastAPI-based MCP server and MCPDeliveryClient to append to Google Docs and draft Gmail, with HTTP 403 permission handling</li>
+              <li>Regex PII masking for credit cards, emails and phone numbers</li>
+              <li>Apple App Store and Google Play ingestion with retry logic</li>
+              <li>Jinja2 report templates and SQLite constraints that prevent duplicate runs</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="background:var(--bg-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Skills</span>
+        <h2>The tools I reach for.</h2>
+        <p>Languages and frameworks I use to ship, and the infrastructure I ship them on.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="skill-grid">
+        <div class="tile reveal">
+          <h3>Languages</h3><p>What I write day to day.</p>
+          <div class="chips"><span class="chip hl">Python</span><span class="chip hl">Java</span></div>
+        </div>
+        <div class="tile reveal">
+          <h3>Frameworks</h3><p>APIs and application layers.</p>
+          <div class="chips"><span class="chip">FastAPI</span><span class="chip">Spring Boot</span><span class="chip">Django</span><span class="chip">Hibernate</span></div>
+        </div>
+        <div class="tile reveal">
+          <h3>Data &amp; Messaging</h3><p>Storage, queues and caching.</p>
+          <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Kafka</span><span class="chip">Celery</span><span class="chip">Redis</span><span class="chip">Azure Data Lake</span></div>
+        </div>
+        <div class="tile reveal">
+          <h3>Infrastructure</h3><p>Packaging and running services.</p>
+          <div class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Azure</span><span class="chip">AWS</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Education</span>
+        <h2>Engineering foundations.</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="edu reveal">
+        <div>
+          <h3>Engineering</h3>
+          <p>Lokmanya Tilak College of Engineering</p>
+        </div>
+        <span class="yr">2022</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <span class="eyebrow">Contact</span>
+        <h2>Have something to build?</h2>
+        <p>I'm open to AI backend engineering roles. Send a note about the system you're building and I'll get back to you.</p>
+        <a class="mail" href="mailto:shubhamrane016@gmail.com">shubhamrane016@gmail.com</a>
+        <div class="cta">
+          <button class="btn" type="button" id="copyBtn">Copy email</button>
+          <a class="btn" href="https://www.linkedin.com/in/shubhamrane7122000/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="https://github.com/Shubham070520" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Shubham Rane</span>
+    <ul>
+      <li><a href="https://github.com/Shubham070520" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/shubhamrane7122000/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="#top">Top ↑</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var doc=document;
+  doc.documentElement.classList.remove('no-js');
+  doc.getElementById('year').textContent=new Date().getFullYear();
+
+  var btn=doc.getElementById('menuBtn'),nav=doc.getElementById('nav');
+  function setMenu(open){nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true');});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  doc.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  var items=doc.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    items.forEach(function(el){io.observe(el);});
+  }else{items.forEach(function(el){el.classList.add('in');});}
+
+  var copy=doc.getElementById('copyBtn'),toast=doc.getElementById('toast');
+  copy.addEventListener('click',function(){
+    var mail='shubhamrane016@gmail.com';
+    function done(msg){toast.textContent=msg;setTimeout(function(){toast.textContent='';},2200);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(mail).then(function(){done('Email copied');},function(){done(mail);});
+    }else{done(mail);}
+  });
+})();
+</script>
+</body>
+</html>
