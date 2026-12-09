@@ -303,7 +303,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Selected work</span>
-        <h2>Six projects, from RAG to AI support operations.</h2>
+        <h2>Seven projects, from guarded AI agents to ride-hailing backends.</h2>
         <p>Each one ships with guardrails: PII handling, citation checks, hallucination filtering or strict validation.</p>
         <div class="rule"></div>
       </div>
@@ -311,55 +311,31 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
       <div class="stack">
         <article class="project reveal" style="--i:0">
           <div>
-            <span class="idx"><b>Open source</b> · 01 / 06</span>
-            <h3>Mutual Fund FAQ AI Assistant</h3>
-            <p class="lead">A RAG-based FAQ assistant for HDFC Mutual Fund scheme data, with citation-enforced answers and a dual-layer guardrail system.</p>
+            <span class="idx"><b>Capstone</b> · 01 / 07</span>
+            <h3>TrustDesk: AI Support Operations Agent</h3>
+            <p class="lead">An AI-assisted support desk that triages tickets, drafts replies that cite company policy and recommends actions, while a human must approve anything that changes state. Ticket text and documents are treated as untrusted input.</p>
             <div class="chips">
-              <span class="chip hl">PII redaction</span><span class="chip hl">cited answers</span>
-              <span class="chip">FastAPI</span><span class="chip">ChromaDB</span><span class="chip">LangChain</span><span class="chip">BGE embeddings</span><span class="chip">Groq Llama 3.3 70B</span><span class="chip">Streamlit</span><span class="chip">GitHub Actions</span>
+              <span class="chip hl">human approval gate</span><span class="chip hl">prompt-injection defense</span>
+              <span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">SQLite FTS5 / BM25</span><span class="chip">Groq / Gemini / OpenRouter</span><span class="chip">pytest</span>
             </div>
-            <a class="proj-link" href="https://github.com/Shubham070520/Mutual-Fund-FAQ-AI-Assistant" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="proj-link" href="https://github.com/Shubham070520/TRUSTDESK-CAPSTONE/tree/development" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&#8599;</span></a>
           </div>
           <div class="proj-side">
             <h4>What I built</h4>
             <ul>
-              <li>Scraping pipeline (BeautifulSoup, PyMuPDF) for Groww and AMC sources</li>
-              <li>Chunking with LangChain's text splitter and metadata tagging</li>
-              <li>BGE embeddings indexed in ChromaDB for semantic search</li>
-              <li>Cosine-similarity retriever with cross-encoder reranking</li>
-              <li>PII redaction and advisory-query refusal guardrails</li>
-              <li>Citation-enforcing prompt for Groq's Llama 3.3 70B</li>
-              <li>FastAPI endpoints, Streamlit chat UI, daily reindexing via GitHub Actions</li>
+              <li>Layered FastAPI service with a pluggable model adapter: a deterministic mock, Groq, Gemini or OpenRouter</li>
+              <li>BM25 policy retrieval on SQLite FTS5, with citations checked against retrieved, safety-scanned documents</li>
+              <li>Approval-gated tool actions with idempotency keys, enforced in code so the model cannot approve or add actions</li>
+              <li>Guardrails against prompt injection, hidden-prompt requests and unsafe documents, with unicode normalisation before scanning</li>
+              <li>Per-run traces and an evaluation harness covering triage, citations and three adversarial cases</li>
+              <li>869 automated tests, plus a token-protected reviewer page that renders API text only as text</li>
             </ul>
           </div>
         </article>
 
         <article class="project reveal" style="--i:1">
           <div>
-            <span class="idx"><b>Open source</b> · 02 / 06</span>
-            <h3>AI-Powered Restaurant Recommendation System</h3>
-            <p class="lead">A layered Python app (data, domain, LLM, UI) that returns ranked, explained restaurant picks and rejects hallucinated model output.</p>
-            <div class="chips">
-              <span class="chip hl">hallucination guard</span>
-              <span class="chip">Python</span><span class="chip">Pydantic</span><span class="chip">Groq Llama 3.3 70B</span><span class="chip">Hugging Face datasets</span><span class="chip">Streamlit</span>
-            </div>
-            <a class="proj-link" href="https://github.com/Shubham070520/AI-Powered-Restaurant-Recommendation-System-Zomato-Use-Case-" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="proj-side">
-            <h4>What I built</h4>
-            <ul>
-              <li>Pipeline to clean, validate and tier a Hugging Face restaurant dataset with Pydantic models</li>
-              <li>Groq Llama 3.3 70B via an OpenAI-compatible API for ranked, explained results</li>
-              <li>Validation layer that rejects hallucinated outputs and merges results with verified data</li>
-              <li>Multi-stage filter (location, budget, cuisine, rating) before any LLM call</li>
-              <li>Streamlit UI for preferences and ranked recommendation cards</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="project reveal" style="--i:2">
-          <div>
-            <span class="idx"><b>Open source</b> · 03 / 06</span>
+            <span class="idx"><b>Open source</b> · 02 / 07</span>
             <h3>Document Q&amp;A System with Multi-Role Access</h3>
             <p class="lead">An API-only RAG system with async ingestion, tenant-isolated documents and built-in answer-quality auditing.</p>
             <div class="chips">
@@ -380,9 +356,34 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
           </div>
         </article>
 
+        <article class="project reveal" style="--i:2">
+          <div>
+            <span class="idx"><b>Open source</b> · 03 / 07</span>
+            <h3>FitNova: Sales-Call Intelligence &amp; Coaching</h3>
+            <p class="lead">An enterprise conversation-intelligence platform that automates quality scoring and compliance checks on sales calls, with a human-in-the-loop review flow and a role-scoped dashboard.</p>
+            <div class="chips">
+              <span class="chip hl">human-in-the-loop</span><span class="chip hl">role-scoped access</span>
+              <span class="chip">FastAPI</span><span class="chip">Celery</span><span class="chip">Redis</span><span class="chip">PostgreSQL</span><span class="chip">WhisperX</span><span class="chip">Gemini 2.5 Flash</span><span class="chip">React</span>
+            </div>
+            <a class="proj-link" href="https://github.com/Shubham070520/FitNova-Sales-Call-Intelligence" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="proj-side">
+            <h4>What I built</h4>
+            <ul>
+              <li>Six-stage call pipeline: ingest, speech-to-text (faster-whisper), speaker diarization (WhisperX, pyannote), then semantic audit</li>
+              <li>Gemini 2.5 Flash grading with Pydantic-structured output, quote and timestamp validation, and retry on invalid tags</li>
+              <li>Celery and Redis workers with per-stage status tracking, retries and idempotency guards</li>
+              <li>Pluggable ingestion adapters (folder watcher, CSV bundle) with PyAV audio validation</li>
+              <li>Scoped API access so advisors, team leaders and directors only see their own data</li>
+              <li>Contest-and-resolve flow for flagged calls, exporting dismissed tags as a coaching signal</li>
+              <li>React dashboard with organization, team, advisor and call-detail views</li>
+            </ul>
+          </div>
+        </article>
+
         <article class="project reveal" style="--i:3">
           <div>
-            <span class="idx"><b>Open source</b> · 04 / 06</span>
+            <span class="idx"><b>Open source</b> · 04 / 07</span>
             <h3>Weekly Product Review Pulse</h3>
             <p class="lead">A stateful, fault-tolerant LangGraph workflow that turns app-store reviews into themed reports delivered through Google Docs and Gmail.</p>
             <div class="chips">
@@ -406,49 +407,72 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
 
         <article class="project reveal" style="--i:4">
           <div>
-            <span class="idx"><b>Open source</b> · 05 / 06</span>
-            <h3>FitNova: Sales-Call Intelligence &amp; Coaching</h3>
-            <p class="lead">An enterprise conversation-intelligence platform that automates quality scoring and compliance checks on sales calls, with a human-in-the-loop review flow and a role-scoped dashboard.</p>
+            <span class="idx"><b>Open source</b> · 05 / 07</span>
+            <h3>Mutual Fund FAQ AI Assistant</h3>
+            <p class="lead">A RAG-based FAQ assistant for HDFC Mutual Fund scheme data, with citation-enforced answers and a dual-layer guardrail system.</p>
             <div class="chips">
-              <span class="chip hl">human-in-the-loop</span><span class="chip hl">role-scoped access</span>
-              <span class="chip">FastAPI</span><span class="chip">Celery</span><span class="chip">Redis</span><span class="chip">PostgreSQL</span><span class="chip">WhisperX</span><span class="chip">Gemini 2.5 Flash</span><span class="chip">React</span>
+              <span class="chip hl">PII redaction</span><span class="chip hl">cited answers</span>
+              <span class="chip">FastAPI</span><span class="chip">ChromaDB</span><span class="chip">LangChain</span><span class="chip">BGE embeddings</span><span class="chip">Groq Llama 3.3 70B</span><span class="chip">Streamlit</span><span class="chip">GitHub Actions</span>
             </div>
-            <a class="proj-link" href="https://github.com/Shubham070520/FitNova-Sales-Call-Intelligence" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+            <a class="proj-link" href="https://github.com/Shubham070520/Mutual-Fund-FAQ-AI-Assistant" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
           </div>
           <div class="proj-side">
             <h4>What I built</h4>
             <ul>
-              <li>Six-stage call pipeline: ingest, speech-to-text (faster-whisper), speaker diarization (WhisperX, pyannote), then semantic audit</li>
-              <li>Gemini 2.5 Flash grading with Pydantic-structured output, quote and timestamp validation, and retry on invalid tags</li>
-              <li>Celery and Redis workers with per-stage status tracking, retries and idempotency guards</li>
-              <li>Pluggable ingestion adapters (folder watcher, CSV bundle) with PyAV audio validation</li>
-              <li>Scoped API access so advisors, team leaders and directors only see their own data</li>
-              <li>Contest-and-resolve flow for flagged calls, exporting dismissed tags as a coaching signal</li>
-              <li>React dashboard with organization, team, advisor and call-detail views</li>
+              <li>Scraping pipeline (BeautifulSoup, PyMuPDF) for Groww and AMC sources</li>
+              <li>Chunking with LangChain's text splitter and metadata tagging</li>
+              <li>BGE embeddings indexed in ChromaDB for semantic search</li>
+              <li>Cosine-similarity retriever with cross-encoder reranking</li>
+              <li>PII redaction and advisory-query refusal guardrails</li>
+              <li>Citation-enforcing prompt for Groq's Llama 3.3 70B</li>
+              <li>FastAPI endpoints, Streamlit chat UI, daily reindexing via GitHub Actions</li>
             </ul>
           </div>
         </article>
 
         <article class="project reveal" style="--i:5">
           <div>
-            <span class="idx"><b>Capstone</b> · 06 / 06</span>
-            <h3>TrustDesk: AI Support Operations Agent</h3>
-            <p class="lead">An AI-assisted support desk that triages tickets, drafts replies that cite company policy and recommends actions, while a human must approve anything that changes state. Ticket text and documents are treated as untrusted input.</p>
+            <span class="idx"><b>Open source</b> · 06 / 07</span>
+            <h3>AI-Powered Restaurant Recommendation System</h3>
+            <p class="lead">A layered Python app (data, domain, LLM, UI) that returns ranked, explained restaurant picks and rejects hallucinated model output.</p>
             <div class="chips">
-              <span class="chip hl">human approval gate</span><span class="chip hl">prompt-injection defense</span>
-              <span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">SQLite FTS5 / BM25</span><span class="chip">Groq / Gemini / OpenRouter</span><span class="chip">pytest</span>
+              <span class="chip hl">hallucination guard</span>
+              <span class="chip">Python</span><span class="chip">Pydantic</span><span class="chip">Groq Llama 3.3 70B</span><span class="chip">Hugging Face datasets</span><span class="chip">Streamlit</span>
             </div>
-            <a class="proj-link" href="https://github.com/Shubham070520/TRUSTDESK-CAPSTONE/tree/development" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+            <a class="proj-link" href="https://github.com/Shubham070520/AI-Powered-Restaurant-Recommendation-System-Zomato-Use-Case-" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
           </div>
           <div class="proj-side">
             <h4>What I built</h4>
             <ul>
-              <li>Layered FastAPI service with a pluggable model adapter: a deterministic mock, Groq, Gemini or OpenRouter</li>
-              <li>BM25 policy retrieval on SQLite FTS5, with citations checked against retrieved, safety-scanned documents</li>
-              <li>Approval-gated tool actions with idempotency keys, enforced in code so the model cannot approve or add actions</li>
-              <li>Guardrails against prompt injection, hidden-prompt requests and unsafe documents, with unicode normalisation before scanning</li>
-              <li>Per-run traces and an evaluation harness covering triage, citations and three adversarial cases</li>
-              <li>869 automated tests, plus a token-protected reviewer page that renders API text only as text</li>
+              <li>Pipeline to clean, validate and tier a Hugging Face restaurant dataset with Pydantic models</li>
+              <li>Groq Llama 3.3 70B via an OpenAI-compatible API for ranked, explained results</li>
+              <li>Validation layer that rejects hallucinated outputs and merges results with verified data</li>
+              <li>Multi-stage filter (location, budget, cuisine, rating) before any LLM call</li>
+              <li>Streamlit UI for preferences and ranked recommendation cards</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project reveal" style="--i:6">
+          <div>
+            <span class="idx"><b>Open source</b> · 07 / 07</span>
+            <h3>Uber Backend</h3>
+            <p class="lead">A ride-hailing backend in Java and Spring Boot: JWT-secured rider and driver APIs, pluggable matching and fare strategies, wallet payments and PostGIS-backed geospatial queries.</p>
+            <div class="chips">
+              <span class="chip hl">strategy pattern</span><span class="chip hl">JWT auth</span>
+              <span class="chip">Java 21</span><span class="chip">Spring Boot 3</span><span class="chip">Spring Security</span><span class="chip">PostgreSQL</span><span class="chip">Hibernate Spatial</span><span class="chip">Testcontainers</span><span class="chip">AWS CodeBuild</span>
+            </div>
+            <a class="proj-link" href="https://github.com/Shubham070520/Building-UBER-Backend" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="proj-side">
+            <h4>What I built</h4>
+            <ul>
+              <li>Layered Spring Boot service (controllers, services, repositories, DTOs) with a global exception handler and a uniform API response wrapper</li>
+              <li>Signup and login with Spring Security and JWT, with separate rider and driver roles and driver onboarding</li>
+              <li>Strategy-pattern driver matching (nearest driver or highest rated) and fare calculation (default or surge pricing)</li>
+              <li>Ride lifecycle covering requests, start and end, ratings, and cash or wallet payments with transaction records</li>
+              <li>Distance lookups through an OSRM routing service, with geospatial storage using Hibernate Spatial on PostgreSQL</li>
+              <li>OpenAPI docs, email notifications, Testcontainers-based tests and an AWS CodeBuild pipeline</li>
             </ul>
           </div>
         </article>
