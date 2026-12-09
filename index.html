@@ -303,7 +303,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Selected work</span>
-        <h2>Four projects, from RAG to workflow automation.</h2>
+        <h2>Six projects, from RAG to AI support operations.</h2>
         <p>Each one ships with guardrails: PII handling, citation checks, hallucination filtering or strict validation.</p>
         <div class="rule"></div>
       </div>
@@ -311,7 +311,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
       <div class="stack">
         <article class="project reveal" style="--i:0">
           <div>
-            <span class="idx"><b>Open source</b> · 01 / 04</span>
+            <span class="idx"><b>Open source</b> · 01 / 06</span>
             <h3>Mutual Fund FAQ AI Assistant</h3>
             <p class="lead">A RAG-based FAQ assistant for HDFC Mutual Fund scheme data, with citation-enforced answers and a dual-layer guardrail system.</p>
             <div class="chips">
@@ -336,7 +336,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
 
         <article class="project reveal" style="--i:1">
           <div>
-            <span class="idx"><b>Open source</b> · 02 / 04</span>
+            <span class="idx"><b>Open source</b> · 02 / 06</span>
             <h3>AI-Powered Restaurant Recommendation System</h3>
             <p class="lead">A layered Python app (data, domain, LLM, UI) that returns ranked, explained restaurant picks and rejects hallucinated model output.</p>
             <div class="chips">
@@ -359,7 +359,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
 
         <article class="project reveal" style="--i:2">
           <div>
-            <span class="idx"><b>Open source</b> · 03 / 04</span>
+            <span class="idx"><b>Open source</b> · 03 / 06</span>
             <h3>Document Q&amp;A System with Multi-Role Access</h3>
             <p class="lead">An API-only RAG system with async ingestion, tenant-isolated documents and built-in answer-quality auditing.</p>
             <div class="chips">
@@ -382,7 +382,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
 
         <article class="project reveal" style="--i:3">
           <div>
-            <span class="idx"><b>Open source</b> · 04 / 04</span>
+            <span class="idx"><b>Open source</b> · 04 / 06</span>
             <h3>Weekly Product Review Pulse</h3>
             <p class="lead">A stateful, fault-tolerant LangGraph workflow that turns app-store reviews into themed reports delivered through Google Docs and Gmail.</p>
             <div class="chips">
@@ -400,6 +400,55 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
               <li>Regex PII masking for credit cards, emails and phone numbers</li>
               <li>Apple App Store and Google Play ingestion with retry logic</li>
               <li>Jinja2 report templates and SQLite constraints that prevent duplicate runs</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project reveal" style="--i:4">
+          <div>
+            <span class="idx"><b>Open source</b> · 05 / 06</span>
+            <h3>FitNova: Sales-Call Intelligence &amp; Coaching</h3>
+            <p class="lead">An enterprise conversation-intelligence platform that automates quality scoring and compliance checks on sales calls, with a human-in-the-loop review flow and a role-scoped dashboard.</p>
+            <div class="chips">
+              <span class="chip hl">human-in-the-loop</span><span class="chip hl">role-scoped access</span>
+              <span class="chip">FastAPI</span><span class="chip">Celery</span><span class="chip">Redis</span><span class="chip">PostgreSQL</span><span class="chip">WhisperX</span><span class="chip">Gemini 2.5 Flash</span><span class="chip">React</span>
+            </div>
+            <a class="proj-link" href="https://github.com/Shubham070520/FitNova-Sales-Call-Intelligence" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="proj-side">
+            <h4>What I built</h4>
+            <ul>
+              <li>Six-stage call pipeline: ingest, speech-to-text (faster-whisper), speaker diarization (WhisperX, pyannote), then semantic audit</li>
+              <li>Gemini 2.5 Flash grading with Pydantic-structured output, quote and timestamp validation, and retry on invalid tags</li>
+              <li>Celery and Redis workers with per-stage status tracking, retries and idempotency guards</li>
+              <li>Pluggable ingestion adapters (folder watcher, CSV bundle) with PyAV audio validation</li>
+              <li>Scoped API access so advisors, team leaders and directors only see their own data</li>
+              <li>Contest-and-resolve flow for flagged calls, exporting dismissed tags as a coaching signal</li>
+              <li>React dashboard with organization, team, advisor and call-detail views</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project reveal" style="--i:5">
+          <div>
+            <span class="idx"><b>Capstone</b> · 06 / 06</span>
+            <h3>TrustDesk: AI Support Operations Agent</h3>
+            <p class="lead">An AI-assisted support desk that triages tickets, drafts replies that cite company policy and recommends actions, while a human must approve anything that changes state. Ticket text and documents are treated as untrusted input.</p>
+            <div class="chips">
+              <span class="chip hl">human approval gate</span><span class="chip hl">prompt-injection defense</span>
+              <span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">SQLite FTS5 / BM25</span><span class="chip">Groq / Gemini / OpenRouter</span><span class="chip">pytest</span>
+            </div>
+            <a class="proj-link" href="https://github.com/Shubham070520/TRUSTDESK-CAPSTONE/tree/development" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="proj-side">
+            <h4>What I built</h4>
+            <ul>
+              <li>Layered FastAPI service with a pluggable model adapter: a deterministic mock, Groq, Gemini or OpenRouter</li>
+              <li>BM25 policy retrieval on SQLite FTS5, with citations checked against retrieved, safety-scanned documents</li>
+              <li>Approval-gated tool actions with idempotency keys, enforced in code so the model cannot approve or add actions</li>
+              <li>Guardrails against prompt injection, hidden-prompt requests and unsafe documents, with unicode normalisation before scanning</li>
+              <li>Per-run traces and an evaluation harness covering triage, citations and three adversarial cases</li>
+              <li>869 automated tests, plus a token-protected reviewer page that renders API text only as text</li>
             </ul>
           </div>
         </article>
