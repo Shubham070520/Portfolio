@@ -206,7 +206,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
         <li><a href="#work">Work</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
-        <li><a href="https://drive.google.com/uc?export=download&amp;id=147jz-Zps_S4SoSu8iKe8hr5_xEe9Toe3" target="_blank" rel="noopener noreferrer">Resume</a></li>
+        <li><a href="https://drive.google.com/uc?export=download&amp;id=1XDXmxulgbJuUCHQnB24LEesOdpUIfDP7" target="_blank" rel="noopener noreferrer">Resume</a></li>
         <li><a class="btn primary sm" href="#contact">Get in touch</a></li>
       </ul>
     </nav>
@@ -222,7 +222,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
       <div class="cta">
         <a class="btn primary" href="#work">See the work</a>
         <a class="btn" href="#contact">Hire me</a>
-        <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=147jz-Zps_S4SoSu8iKe8hr5_xEe9Toe3" target="_blank" rel="noopener noreferrer" download>Download resume</a>
+        <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1XDXmxulgbJuUCHQnB24LEesOdpUIfDP7" target="_blank" rel="noopener noreferrer" download>Download resume</a>
       </div>
       <p class="status"><i aria-hidden="true"></i>Open to AI backend engineering roles</p>
     </div>
@@ -306,7 +306,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Selected work</span>
-        <h2>Seven projects, from guarded AI agents to ride-hailing backends.</h2>
+        <h2>Eight projects, from guarded AI agents to ride-hailing backends.</h2>
         <p>Each one ships with guardrails: PII handling, citation checks, hallucination filtering or strict validation.</p>
         <div class="rule"></div>
       </div>
@@ -314,7 +314,33 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
       <div class="stack">
         <article class="project reveal" style="--i:0">
           <div>
-            <span class="idx"><b>Capstone</b> · 01 / 07</span>
+            <span class="idx"><b>Live demo</b> · 01 / 08</span>
+            <h3>Drone Security Analyst Agent</h3>
+            <p class="lead">An agent that processes drone telemetry and video frames, logs objects and events with context, raises security and safety alerts, and indexes frames so you can ask questions about them.</p>
+            <div class="chips">
+              <span class="chip hl">LLM agents</span><span class="chip hl">hard-rule guardrail</span>
+              <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SSE</span><span class="chip">SQLite</span><span class="chip">OpenRouter</span><span class="chip">React</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Railway</span>
+            </div>
+            <a class="proj-link" href="https://drone-security-agent-production-77cd2473.up.railway.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">&#8599;</span></a>
+            &nbsp;&nbsp;
+            <a class="proj-link" href="https://github.com/Shubham070520/Drone-Security-Agent" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="proj-side">
+            <h4>What I built</h4>
+            <ul>
+              <li>Pipeline that syncs telemetry with frames, maps zones and parses detections into a queryable frame index</li>
+              <li>Entity memory for visits and dwell time, driving 15 security and safety rules with alert de-duplication and lifecycle</li>
+              <li>Decision agent that investigates alerts with seven tools, adds rationale and can never hide a hard-rule alert</li>
+              <li>Read-only Q&amp;A agent with frame citations, plus rolling video summaries</li>
+              <li>HTTP API with live SSE streaming, per-client limits and a daily LLM budget, and a React dashboard</li>
+              <li>Benchmarks of six decision models on 21 labelled decisions, parsers on 90 frames and 600 randomised scenarios</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project reveal" style="--i:1">
+          <div>
+            <span class="idx"><b>Capstone</b> · 02 / 08</span>
             <h3>TrustDesk: AI Support Operations Agent</h3>
             <p class="lead">An AI-assisted support desk that triages tickets, drafts replies that cite company policy and recommends actions, while a human must approve anything that changes state. Ticket text and documents are treated as untrusted input.</p>
             <div class="chips">
@@ -336,9 +362,9 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
           </div>
         </article>
 
-        <article class="project reveal" style="--i:1">
+        <article class="project reveal" style="--i:2">
           <div>
-            <span class="idx"><b>Open source</b> · 02 / 07</span>
+            <span class="idx"><b>Open source</b> · 03 / 08</span>
             <h3>Document Q&amp;A System with Multi-Role Access</h3>
             <p class="lead">An API-only RAG system with async ingestion, tenant-isolated documents and built-in answer-quality auditing.</p>
             <div class="chips">
@@ -359,9 +385,9 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
           </div>
         </article>
 
-        <article class="project reveal" style="--i:2">
+        <article class="project reveal" style="--i:3">
           <div>
-            <span class="idx"><b>Open source</b> · 03 / 07</span>
+            <span class="idx"><b>Open source</b> · 04 / 08</span>
             <h3>FitNova: Sales-Call Intelligence &amp; Coaching</h3>
             <p class="lead">An enterprise conversation-intelligence platform that automates quality scoring and compliance checks on sales calls, with a human-in-the-loop review flow and a role-scoped dashboard.</p>
             <div class="chips">
@@ -384,9 +410,9 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
           </div>
         </article>
 
-        <article class="project reveal" style="--i:3">
+        <article class="project reveal" style="--i:4">
           <div>
-            <span class="idx"><b>Open source</b> · 04 / 07</span>
+            <span class="idx"><b>Open source</b> · 05 / 08</span>
             <h3>Weekly Product Review Pulse</h3>
             <p class="lead">A stateful, fault-tolerant LangGraph workflow that turns app-store reviews into themed reports delivered through Google Docs and Gmail.</p>
             <div class="chips">
@@ -408,9 +434,9 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
           </div>
         </article>
 
-        <article class="project reveal" style="--i:4">
+        <article class="project reveal" style="--i:5">
           <div>
-            <span class="idx"><b>Open source</b> · 05 / 07</span>
+            <span class="idx"><b>Open source</b> · 06 / 08</span>
             <h3>Mutual Fund FAQ AI Assistant</h3>
             <p class="lead">A RAG-based FAQ assistant for HDFC Mutual Fund scheme data, with citation-enforced answers and a dual-layer guardrail system.</p>
             <div class="chips">
@@ -433,9 +459,9 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
           </div>
         </article>
 
-        <article class="project reveal" style="--i:5">
+        <article class="project reveal" style="--i:6">
           <div>
-            <span class="idx"><b>Open source</b> · 06 / 07</span>
+            <span class="idx"><b>Open source</b> · 07 / 08</span>
             <h3>AI-Powered Restaurant Recommendation System</h3>
             <p class="lead">A layered Python app (data, domain, LLM, UI) that returns ranked, explained restaurant picks and rejects hallucinated model output.</p>
             <div class="chips">
@@ -456,9 +482,9 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
           </div>
         </article>
 
-        <article class="project reveal" style="--i:6">
+        <article class="project reveal" style="--i:7">
           <div>
-            <span class="idx"><b>Open source</b> · 07 / 07</span>
+            <span class="idx"><b>Open source</b> · 08 / 08</span>
             <h3>Uber Backend</h3>
             <p class="lead">A ride-hailing backend in Java and Spring Boot: JWT-secured rider and driver APIs, pluggable matching and fare strategies, wallet payments and PostGIS-backed geospatial queries.</p>
             <div class="chips">
@@ -546,7 +572,7 @@ footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
         <p>I'm open to AI backend engineering roles. Send a note about the system you're building and I'll get back to you.</p>
         <a class="mail" href="mailto:shubhamrane016@gmail.com">shubhamrane016@gmail.com</a>
         <div class="cta">
-          <a class="btn primary" href="https://drive.google.com/uc?export=download&amp;id=147jz-Zps_S4SoSu8iKe8hr5_xEe9Toe3" target="_blank" rel="noopener noreferrer" download>Download resume</a>
+          <a class="btn primary" href="https://drive.google.com/uc?export=download&amp;id=1XDXmxulgbJuUCHQnB24LEesOdpUIfDP7" target="_blank" rel="noopener noreferrer" download>Download resume</a>
           <button class="btn" type="button" id="copyBtn">Copy email</button>
           <a class="btn" href="https://www.linkedin.com/in/shubhamrane7122000/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a class="btn" href="https://github.com/Shubham070520" target="_blank" rel="noopener noreferrer">GitHub</a>
